@@ -26,10 +26,16 @@ the par number of blocks. Stars: 3 at par, 2 when a little over, 1 for any worki
 
 ## Screenshots
 
-Screenshots are captured from the real game by CI (the `screenshots` job in
-`.github/workflows/codesprout-unity.yml`), which needs the Unity licence secrets described in
-[docs/BUILD_AND_DEPLOY.md](docs/BUILD_AND_DEPLOY.md#turning-on-the-unity-build). Once they have run, the images
-live in [docs/screenshots](docs/screenshots).
+Captured from the real Unity build by CI (a Linux player at phone size, 1080 × 2340).
+
+| Home | World map | A loop running | Stars |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/01-home.png" width="200" alt="Home screen with worlds and stars"> | <img src="docs/screenshots/02-world-map.png" width="200" alt="Loop Garden world with puzzle tiles"> | <img src="docs/screenshots/03-loops-running.png" width="200" alt="Sprout running a nested Repeat program"> | <img src="docs/screenshots/04-result.png" width="200" alt="Three-star result card"> |
+| **Variables** | **Bug Hunt** | **Events** | **Conditions** |
+| <img src="docs/screenshots/05-variables.png" width="200" alt="Counting Garden with the live n badge"> | <img src="docs/screenshots/06-bug-hunt.png" width="200" alt="A buggy starter program to fix"> | <img src="docs/screenshots/07-events.png" width="200" alt="Garden Helpers with Program and On sprout tabs"> | <img src="docs/screenshots/08-conditions.png" width="200" alt="Hedge Maze with Repeat until and If path blocks"> |
+
+To refresh them, run the `CodeSprout Unity` workflow (it needs the Unity licence secrets) and
+copy the `codesprout-unity-screenshots` artifact into [docs/screenshots](docs/screenshots).
 
 ## Quick start
 
