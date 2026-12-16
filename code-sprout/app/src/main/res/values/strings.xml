@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CodeSprout</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Let\'s code!</string>
+    <string name="home_subtitle">Help Sprout find the flowers by building programs out of blocks.</string>
+    <string name="home_play">Play</string>
+    <string name="home_continue">Continue %1$s</string>
+    <string name="home_stars">%1$d of %2$d stars</string>
+    <string name="home_world_number">World %1$d</string>
+    <string name="home_world_progress">%1$d/%2$d</string>
+    <string name="home_world_locked">Finish the world before to open this one</string>
+    <string name="home_reset">Start over</string>
+    <string name="home_reset_title">Start over?</string>
+    <string name="home_reset_body">All stars and saved programs will be cleared.</string>
+    <string name="home_reset_confirm">Clear everything</string>
+
+    <!-- World -->
+    <string name="world_new_idea">New idea: %1$s</string>
+    <string name="world_new_blocks">New blocks</string>
+    <string name="world_levels">Puzzles</string>
+    <string name="world_level_locked">Locked puzzle %1$s</string>
+    <string name="world_level_open">Puzzle %1$s, %2$s, %3$d stars</string>
+
+    <!-- Puzzle -->
+    <string name="puzzle_back">Back</string>
+    <string name="puzzle_hint">Hint</string>
+    <string name="puzzle_hint_title">A little help</string>
+    <string name="puzzle_hint_ok">Got it</string>
+    <string name="puzzle_main">Program</string>
+    <string name="puzzle_magic">Magic</string>
+    <string name="puzzle_blocks">%1$d blocks</string>
+    <string name="puzzle_blocks_limit">%1$d / %2$d blocks</string>
+    <string name="puzzle_par">Three stars with %1$d blocks</string>
+    <string name="puzzle_clear">Clear</string>
+    <string name="puzzle_play">Play</string>
+    <string name="puzzle_stop">Stop</string>
+    <string name="puzzle_reset">Try again</string>
+    <string name="puzzle_start">When Play is pressed</string>
+    <string name="puzzle_magic_start">Magic is…</string>
+    <string name="puzzle_empty_main">Tap a block below to add it here.</string>
+    <string name="puzzle_empty_magic">Build your trick here, then use the Magic block in your program.</string>
+    <string name="puzzle_add_here">Add here</string>
+    <string name="puzzle_delete">Remove block</string>
+    <string name="puzzle_limit_reached">No more blocks! Try a loop.</string>
+    <string name="puzzle_not_found">This puzzle is not available.</string>
+
+    <string name="say_running">Here I go!</string>
+    <string name="say_bump_hedge">Bonk! A bush is in the way.</string>
+    <string name="say_bump_water">Whoa, water! I can\'t swim.</string>
+    <string name="say_missed_seeds">I made it, but I left %1$d seed(s) behind.</string>
+    <string name="say_not_at_goal">I stopped, but my flower isn\'t here yet.</string>
+    <string name="say_not_at_goal_seeds">I stopped before the flower, and %1$d seed(s) are left.</string>
+    <string name="say_too_many_steps">Phew, I\'m tired! That loop never ended.</string>
+    <string name="say_empty">My program is empty. Add some blocks!</string>
+    <string name="say_success">Hooray! We did it!</string>
+
+    <!-- Blocks -->
+    <string name="block_move">Move</string>
+    <string name="block_turn_left">Turn left</string>
+    <string name="block_turn_right">Turn right</string>
+    <string name="block_repeat">Repeat</string>
+    <string name="block_repeat_times">%1$d times</string>
+    <string name="block_repeat_until">Repeat until</string>
+    <string name="block_if">If path</string>
+    <string name="block_else">else</string>
+    <string name="block_magic">Magic</string>
+    <string name="look_ahead">ahead</string>
+    <string name="look_left">left</string>
+    <string name="look_right">right</string>
+    <string name="block_change_times">Change repeat count, now %1$d</string>
+    <string name="block_change_look">Change where to look, now %1$s</string>
+
+    <!-- Result -->
+    <string name="result_title">You did it!</string>
+    <string name="result_body_three">Perfect! You used %1$d blocks.</string>
+    <string name="result_body_more">You used %1$d blocks. Can you do it with %2$d?</string>
+    <string name="result_next">Next puzzle</string>
+    <string name="result_replay">Play again</string>
+    <string name="result_finish">Back to map</string>
+    <string name="result_all_done">You finished every puzzle. You are a real programmer!</string>
+
+    <!-- Common -->
+    <string name="cancel">Cancel</string>
+</resources>

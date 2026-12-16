@@ -3,6 +3,9 @@
 A color-by-number pixel art game for Android, built with Kotlin and Jetpack Compose. A React Native
 (Expo) version of the same game lives in [`pixel-paint-rn/`](pixel-paint-rn/README.md).
 
+This repository also holds [**CodeSprout**](code-sprout/README.md), a separate Android app that
+teaches kids programming with block-coding puzzles.
+
 - **100 original artworks** in four categories: Anime, Cars, Animals and Scenes.
 - **Import any photo** and turn it into a numbered pixel art puzzle (16–64 cells wide, 4–32 colors).
 - **Editor-style tools**: pencil, brush, bucket fill, eraser, color picker, hand, plus undo and redo.
