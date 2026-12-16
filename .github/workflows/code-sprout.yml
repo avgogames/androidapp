@@ -3,9 +3,9 @@ name: CodeSprout CI
 on:
   push:
     branches: [main]
-    paths: ['code-sprout/**', '.github/workflows/code-sprout.yml']
+    paths: ['code-sprout/**', '.github/workflows/code-sprout*.yml']
   pull_request:
-    paths: ['code-sprout/**', '.github/workflows/code-sprout.yml']
+    paths: ['code-sprout/**', '.github/workflows/code-sprout*.yml']
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -34,6 +34,9 @@ jobs:
 
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Build release APK (unsigned; checks R8 shrinking)
+        run: ./gradlew :app:assembleRelease --stacktrace
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
