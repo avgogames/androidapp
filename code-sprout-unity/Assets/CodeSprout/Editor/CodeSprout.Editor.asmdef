@@ -1,0 +1,14 @@
+{
+    "name": "CodeSprout.Editor",
+    "rootNamespace": "CodeSprout.Editor",
+    "references": ["CodeSprout.Core", "CodeSprout.Game"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,22 @@
+# Unity
+/Library/
+/Temp/
+/Obj/
+/Build/
+/Builds/
+/Logs/
+/UserSettings/
+/MemoryCaptures/
+/*.csproj
+/*.sln
+.vs/
+.idea/
+*.apk
+*.aab
+*.jks
+*.keystore
+# dotnet core tests
+/CoreTests/bin/
+/CoreTests/obj/
+/Tools/CompileCheck/bin/
+/Tools/CompileCheck/obj/
