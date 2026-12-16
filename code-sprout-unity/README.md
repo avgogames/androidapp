@@ -37,7 +37,7 @@ live in [docs/screenshots](docs/screenshots).
 # Game rules, no Unity needed (.NET 8 SDK)
 dotnet test CoreTests
 
-# Open in Unity Hub with Unity 6000.0.87f1 (Android Build Support), press Play in any scene,
+# Open in Unity Hub with Unity 6000.3.30f1 (Android Build Support), press Play in any scene,
 # or build an APK from the menu: CodeSprout ▸ Build Android APK
 ```
 

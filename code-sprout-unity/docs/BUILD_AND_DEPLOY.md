@@ -4,7 +4,7 @@
 
 | Tool | Version | For |
 |------|---------|-----|
-| Unity Hub + Unity | **6000.0.87f1** with *Android Build Support* (OpenJDK, SDK & NDK) | Playing in the editor, building APK/AAB |
+| Unity Hub + Unity | **6000.3.30f1** with *Android Build Support* (OpenJDK, SDK & NDK) | Playing in the editor, building APK/AAB |
 | .NET SDK | 8.0 | Running the game-rule tests without Unity |
 | A Unity licence | Personal is fine for a free kids app under the revenue limit | Editor and CI builds |
 
@@ -120,4 +120,5 @@ Locally, pass `-androidExportType androidAppBundle -androidKeystoreName codespro
 | Licence activation fails in CI | The `.ulf` must come from the same Unity major version; reactivate with 6000.x |
 | Blank screen in editor | Check the Console; `GameApp` needs `Resources/CodeSproutTheme.tss` and the fonts |
 | Text in the default font | The fonts must stay at `Resources/Fonts/Nunito-<Weight>.ttf` |
+| "This build of Unity 6000 is part of an Extended LTS release" | Older Unity 6.0 patches need an Industry/Enterprise licence. Stay on a current LTS (6000.3.x) for Personal |
 | Compile check fails but Unity compiles | Make sure the image tag in the workflow matches `ProjectVersion.txt` |

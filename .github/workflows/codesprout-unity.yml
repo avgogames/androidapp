@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  UNITY_VERSION: 6000.0.87f1
-  UNITY_IMAGE: unityci/editor:ubuntu-6000.0.87f1-base-4
+  UNITY_VERSION: 6000.3.30f1
+  UNITY_IMAGE: unityci/editor:ubuntu-6000.3.30f1-base-4
 
 jobs:
   # Runs everywhere, no Unity licence needed.
@@ -94,7 +94,7 @@ jobs:
           unityVersion: ${{ env.UNITY_VERSION }}
           projectPath: code-sprout-unity
           targetPlatform: Android
-          customImage: unityci/editor:ubuntu-6000.0.87f1-android-4
+          customImage: unityci/editor:ubuntu-6000.3.30f1-android-4
           buildName: CodeSprout
           buildMethod: CodeSprout.Editor.BuildScript.BuildAndroid
           androidExportType: ${{ steps.kind.outputs.export }}
