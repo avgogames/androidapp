@@ -24,6 +24,13 @@ Kotlin/Jetpack Compose app in [`../code-sprout`](../code-sprout) is unchanged an
 Every puzzle has a reference solution, and the tests prove each one solves its puzzle in exactly
 the par number of blocks. Stars: 3 at par, 2 when a little over, 1 for any working program.
 
+## Screenshots
+
+Screenshots are captured from the real game by CI (the `screenshots` job in
+`.github/workflows/codesprout-unity.yml`), which needs the Unity licence secrets described in
+[docs/BUILD_AND_DEPLOY.md](docs/BUILD_AND_DEPLOY.md#turning-on-the-unity-build). Once they have run, the images
+live in [docs/screenshots](docs/screenshots).
+
 ## Quick start
 
 ```bash

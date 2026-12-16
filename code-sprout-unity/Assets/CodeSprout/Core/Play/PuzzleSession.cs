@@ -102,6 +102,9 @@ namespace CodeSprout.Core.Play
 
         public void ShowRoot(Slot root) => Edit(Editor.Focus(root));
 
+        /// <summary>Replaces the whole program, e.g. with a saved or reference solution.</summary>
+        public void Load(Program program) => Edit(EditorState.For(program ?? Program.Empty));
+
         /// <summary>Bug Hunt puzzles go back to their buggy starter; others empty the current tab.</summary>
         public void Clear() => Edit(Level.Starter != null ? EditorState.For(Level.Starter) : Editor.ClearRoot());
 

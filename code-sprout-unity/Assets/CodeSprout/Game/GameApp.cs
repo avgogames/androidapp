@@ -19,6 +19,7 @@ namespace CodeSprout.Game
         private VisualElement host;
         private readonly Stack<GameScreen> screens = new Stack<GameScreen>();
         private VisualElement overlay;
+        private string tourFolder;
 
         public ProgressStore Progress { get; private set; }
 
@@ -56,7 +57,10 @@ namespace CodeSprout.Game
             document = gameObject.AddComponent<UIDocument>();
             document.panelSettings = panel;
 
-            Progress = new ProgressStore(Path.Combine(Application.persistentDataPath, "codesprout"));
+            tourFolder = ScreenshotTour.RequestedFolder();
+            Progress = tourFolder != null
+                ? ScreenshotTour.SeededProgress()
+                : new ProgressStore(Path.Combine(Application.persistentDataPath, "codesprout"));
         }
 
         private void Start()
@@ -68,6 +72,7 @@ namespace CodeSprout.Game
             root.Add(host);
             root.RegisterCallback<GeometryChangedEvent>(_ => ApplySafeArea());
             Push(new HomeScreen(this));
+            if (tourFolder != null) gameObject.AddComponent<ScreenshotTour>().Begin(this, tourFolder);
         }
 
         /// <summary>Keeps content clear of the status bar, notch and gesture bar.</summary>

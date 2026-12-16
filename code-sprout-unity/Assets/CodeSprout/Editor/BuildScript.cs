@@ -51,6 +51,41 @@ namespace CodeSprout.Editor
             if (Application.isBatchMode) EditorApplication.Exit(exit);
         }
 
+        /// <summary>
+        /// Builds a Linux desktop player in a phone-shaped window. CI runs it under a virtual display
+        /// with <c>-codesprout-screenshots</c> to capture the screenshots in docs/screenshots.
+        /// </summary>
+        public static void BuildLinuxForScreenshots()
+        {
+            var args = Environment.GetCommandLineArgs();
+            string path = Arg(args, "-customBuildPath") ?? "Build/Linux/CodeSprout.x86_64";
+            if (!path.EndsWith(".x86_64")) path += ".x86_64";
+            EnsureScene();
+            ApplyPlayerSettings();
+            var standalone = NamedBuildTarget.Standalone;
+            PlayerSettings.SetScriptingBackend(standalone, ScriptingImplementation.Mono2x);
+            PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
+            PlayerSettings.defaultScreenWidth = 1080;
+            PlayerSettings.defaultScreenHeight = 2340;
+            PlayerSettings.resizableWindow = true;
+            PlayerSettings.runInBackground = true;
+            PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneLinux64, new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLCore });
+            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneLinux64, false);
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));
+
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = new[] { ScenePath },
+                locationPathName = path,
+                target = BuildTarget.StandaloneLinux64,
+                targetGroup = BuildTargetGroup.Standalone,
+                options = BuildOptions.None,
+            });
+            Debug.Log($"CodeSprout Linux build {report.summary.result} → {path}");
+            int exit = report.summary.result == UnityEditor.Build.Reporting.BuildResult.Succeeded ? 0 : 1;
+            if (Application.isBatchMode) EditorApplication.Exit(exit);
+        }
+
         private static int Build(string path, bool bundle)
         {
             EnsureScene();

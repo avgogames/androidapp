@@ -29,6 +29,25 @@ namespace CodeSprout.Tests
         }
 
         [Test]
+        public void LoadingTheSolutionOverABuggyStarterSolves()
+        {
+            // The screenshot tour does exactly this for every level it shows.
+            foreach (var id in new[] { "loops-6", "vars-2", "events-5", "smart-5" })
+            {
+                var level = LevelCatalog.Find(id);
+                var session = new PuzzleSession(level, null);
+                Program saved = null;
+                session.ProgramEdited += p => saved = p;
+                session.Load(level.Solution);
+                Assert.AreSame(level.Solution, saved, id);
+                session.Primary();
+                RunToEnd(session);
+                Assert.IsTrue(session.Outcome.IsSuccess, id);
+            }
+            Assert.IsNotNull(LevelCatalog.Find("bugs-4").Starter);
+        }
+
+        [Test]
         public void ActiveBlockFollowsTheRun()
         {
             var level = LevelCatalog.Find("steps-1");

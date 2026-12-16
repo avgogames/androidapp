@@ -111,3 +111,65 @@ jobs:
           name: codesprout-unity-android
           path: build/Android
           if-no-files-found: error
+
+  # Real screenshots of the game: builds a Linux player and runs it under a virtual display.
+  # Also needs the Unity licence secrets; skipped without them.
+  screenshots:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+      UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+    steps:
+      - name: Check for a Unity licence
+        id: licence
+        run: |
+          if [ -n "$UNITY_LICENSE" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Screenshots skipped: add the UNITY_LICENSE, UNITY_EMAIL and UNITY_PASSWORD secrets."
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.licence.outputs.ok == 'true'
+
+      - uses: actions/cache@v4
+        if: steps.licence.outputs.ok == 'true'
+        with:
+          path: code-sprout-unity/Library
+          key: unity-library-linux-${{ hashFiles('code-sprout-unity/Packages/manifest.json', 'code-sprout-unity/ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: unity-library-linux-
+
+      - name: Build Linux player
+        if: steps.licence.outputs.ok == 'true'
+        uses: game-ci/unity-builder@v4
+        with:
+          unityVersion: ${{ env.UNITY_VERSION }}
+          customImage: ${{ env.UNITY_IMAGE }}
+          projectPath: code-sprout-unity
+          targetPlatform: StandaloneLinux64
+          buildName: CodeSprout
+          buildMethod: CodeSprout.Editor.BuildScript.BuildLinuxForScreenshots
+
+      - name: Capture screenshots
+        if: steps.licence.outputs.ok == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglu1-mesa > /dev/null
+          player=$(find build/StandaloneLinux64 -name 'CodeSprout*.x86_64' | head -1)
+          sudo chmod -R a+rwX build
+          chmod +x "$player"
+          mkdir -p screenshots
+          timeout 300 xvfb-run -a -s "-screen 0 1080x2340x24" "$player" \
+            -screen-fullscreen 0 -screen-width 1080 -screen-height 2340 -force-glcore \
+            -codesprout-screenshots "$PWD/screenshots" -logFile - | grep -E "CodeSprout|screenshot|Exception" || true
+          ls -la screenshots
+          test -f screenshots/08-conditions.png
+
+      - uses: actions/upload-artifact@v4
+        if: steps.licence.outputs.ok == 'true'
+        with:
+          name: codesprout-unity-screenshots
+          path: screenshots/*.png
+          if-no-files-found: error

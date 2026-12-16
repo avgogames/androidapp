@@ -38,6 +38,9 @@ namespace CodeSprout.Game.UI
 
         private ResultCard result;
 
+        /// <summary>The puzzle being played; the screenshot tour drives it directly.</summary>
+        public PuzzleSession Session => session;
+
         public PuzzleScreen(GameApp app, Level level) : base(app)
         {
             this.level = level;

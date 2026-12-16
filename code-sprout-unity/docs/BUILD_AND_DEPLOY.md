@@ -57,6 +57,12 @@ device at a time, and only one can be the Play Store listing. Change the id in
 | `check` | No | `dotnet test CoreTests`; then copies Unity's scripting DLLs out of the `unityci/editor` Docker image and compiles Core, Game and Editor scripts against them (`Tools/CompileCheck`). Catches Unity API mistakes without a licence. |
 | `build` | Yes | Builds the Android player with [game-ci/unity-builder](https://game.ci/docs/github/builder) and uploads `codesprout-unity-android`. Skipped with a notice when no licence is set. |
 
+| `screenshots` | Yes | Builds a Linux player, runs it under a virtual phone-sized display (1080 × 2340) with `-codesprout-screenshots`, and uploads `codesprout-unity-screenshots`: home, world map, a loop running, the result card, variables, Bug Hunt, events and conditions. Copy them into `docs/screenshots/` to refresh the README. |
+
+To capture them on your own computer, run the build method
+`CodeSprout.Editor.BuildScript.BuildLinuxForScreenshots` (or make any desktop build) and start the
+player with `-codesprout-screenshots ./shots`. The tour uses a throwaway save, then quits.
+
 ### Turning on the Unity build
 
 Add these repository secrets (*Settings ▸ Secrets and variables ▸ Actions*):
