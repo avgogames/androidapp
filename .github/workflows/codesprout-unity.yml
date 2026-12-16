@@ -157,8 +157,9 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglu1-mesa > /dev/null
+          # game-ci builds inside Docker as root; take ownership so the player can run as the runner user.
+          sudo chown -R "$(id -u):$(id -g)" build
           player=$(find build/StandaloneLinux64 -name 'CodeSprout*.x86_64' | head -1)
-          sudo chmod -R a+rwX build
           chmod +x "$player"
           mkdir -p screenshots
           timeout 300 xvfb-run -a -s "-screen 0 1080x2340x24" "$player" \
