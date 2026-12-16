@@ -44,6 +44,11 @@ cd code-sprout
 GitHub Actions (`.github/workflows/code-sprout.yml`) runs both on every pull request that touches
 this folder and attaches the debug APK to the run.
 
+## Docs
+
+- [Architecture and file layout](docs/ARCHITECTURE.md)
+- [Build and deploy](docs/BUILD_AND_DEPLOY.md): local builds, CI, signing, releases, Google Play
+
 ## Modules
 
 | Module | Contents |
