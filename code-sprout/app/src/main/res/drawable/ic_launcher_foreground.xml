@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Sprout leaves -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,38 C52,31 46,27 39,28 C40,35 46,39 54,38 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,38 C56,30 62,25 70,26 C69,34 62,39 54,38 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M52.5,36h3v6h-3z" />
+    <!-- Head -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M40,42h28a8,8 0,0 1,8 8v14a8,8 0,0 1,-8 8h-28a8,8 0,0 1,-8 -8v-14a8,8 0,0 1,8 -8z" />
+    <!-- Face screen -->
+    <path
+        android:fillColor="#FF1E6B47"
+        android:pathData="M43,47h22a5,5 0,0 1,5 5v10a5,5 0,0 1,-5 5h-22a5,5 0,0 1,-5 -5v-10a5,5 0,0 1,5 -5z" />
+    <!-- Eyes -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M47,57a3.5,3.5 0,1 0,7 0a3.5,3.5 0,1 0,-7 0z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M58,57a3.5,3.5 0,1 0,7 0a3.5,3.5 0,1 0,-7 0z" />
+</vector>
