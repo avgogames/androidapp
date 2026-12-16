@@ -96,6 +96,7 @@ namespace CodeSprout.Game.UI
             var colors = Palette.ForWorld(level.WorldIndex);
 
             var top = Ui.Row().Pad(12, 8, 12, 6);
+            top.style.flexShrink = 0;
             top.Add(Widgets.RoundIcon(Icons.Back, Palette.Ink, App.Back));
             var titles = Ui.Column();
             titles.style.flexGrow = 1;
@@ -108,6 +109,7 @@ namespace CodeSprout.Game.UI
             Root.Add(top);
 
             var speechRow = Ui.Row().Pad(16, 0, 16, 0);
+            speechRow.style.flexShrink = 0;
             speechRow.Add(Art.Robot(46));
             var bubble = Ui.Column().Bg(Palette.Card).Radius(6, 20, 20, 20).Pad(14, 10);
             bubble.style.flexGrow = 1;
@@ -148,6 +150,7 @@ namespace CodeSprout.Game.UI
             panel.style.flexBasis = 0;
 
             var header = Ui.Row().Pad(16, 14, 10, 0);
+            header.style.flexShrink = 0;
             tabsHost = Ui.Row();
             header.Add(tabsHost);
             header.Add(Ui.Flex());
@@ -162,15 +165,19 @@ namespace CodeSprout.Game.UI
             programScroll = new ScrollView(ScrollViewMode.Vertical);
             programScroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             programScroll.style.flexGrow = 1;
+            programScroll.style.flexBasis = 0;
             programScroll.contentContainer.Pad(16, 8, 16, 12);
             panel.Add(programScroll);
 
             panel.Add(new VisualElement().Bg(Palette.Line).Size(0, 1));
             panel[panel.childCount - 1].style.width = Length.Percent(100);
+            panel[panel.childCount - 1].style.flexShrink = 0;
 
             var bottom = Ui.Row().Pad(12, 10, 12, 12);
+            bottom.style.flexShrink = 0;
             var paletteScroll = new ScrollView(ScrollViewMode.Horizontal);
             paletteScroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            paletteScroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             paletteScroll.style.flexGrow = 1;
             paletteScroll.style.flexShrink = 1;
             foreach (var type in level.Palette)
@@ -182,6 +189,7 @@ namespace CodeSprout.Game.UI
                 chip.Face.style.minWidth = 64;
                 chip.Content(Art.Glyph(type, 26, Color.white), Ui.Text(Words.Short(type), 11, Weight.Bold, Color.white));
                 chip.style.marginRight = 8;
+                chip.style.flexShrink = 0;
                 paletteButtons.Add(chip);
                 paletteScroll.Add(chip);
             }
@@ -192,6 +200,7 @@ namespace CodeSprout.Game.UI
             primaryIcon = Art.Icon(Icons.Play, 38, Color.white);
             primary.Content(primaryIcon);
             primary.style.marginLeft = 10;
+            primary.style.flexShrink = 0;
             bottom.Add(primary);
             panel.Add(bottom);
             return panel;
