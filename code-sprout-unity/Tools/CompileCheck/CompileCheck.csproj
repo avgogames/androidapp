@@ -1,0 +1,31 @@
+<!--
+  Compiles the game's Core, Game and Editor scripts against the real Unity DLLs, without a Unity
+  licence. CI copies Editor/Data/Managed out of the unityci/editor image; locally point
+  UnityManaged at <Unity install>/Editor/Data/Managed.
+    dotnet build Tools/CompileCheck -p:UnityManaged=/path/to/Editor/Data/Managed
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>CS1591</NoWarn>
+    <AssemblyName>CodeSprout.CompileCheck</AssemblyName>
+    <UnityManaged Condition="'$(UnityManaged)' == ''">$(UNITY_MANAGED)</UnityManaged>
+  </PropertyGroup>
+  <Target Name="RequireUnity" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(UnityManaged)/UnityEditor.dll')"
+           Text="Set UnityManaged to a Unity Editor/Data/Managed folder (missing $(UnityManaged)/UnityEditor.dll)." />
+  </Target>
+  <ItemGroup>
+    <Compile Include="../../Assets/CodeSprout/Core/**/*.cs" />
+    <Compile Include="../../Assets/CodeSprout/Game/**/*.cs" />
+    <Compile Include="../../Assets/CodeSprout/Editor/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(UnityManaged)/UnityEngine/UnityEngine.*Module.dll" Private="false" />
+    <Reference Include="$(UnityManaged)/UnityEngine/UnityEngine.dll" Private="false" />
+    <Reference Include="$(UnityManaged)/UnityEditor.dll" Private="false" />
+  </ItemGroup>
+</Project>
