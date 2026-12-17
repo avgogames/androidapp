@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using CodeSprout.Core.Levels;
 using CodeSprout.Core.Progress;
+using CodeSprout.Game.Audio;
 using CodeSprout.Game.UI;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -44,6 +45,8 @@ namespace CodeSprout.Game
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = Palette.Cream;
             camera.cullingMask = 0;
+            gameObject.AddComponent<AudioListener>();
+            Sounds.Init(gameObject);
 
             var panel = ScriptableObject.CreateInstance<PanelSettings>();
             panel.themeStyleSheet = Resources.Load<ThemeStyleSheet>("CodeSproutTheme");
@@ -91,6 +94,7 @@ namespace CodeSprout.Game
         private void Update()
         {
             if (screens.Count > 0) screens.Peek().Tick(Time.deltaTime, Time.time);
+            Sounds.Update(Time.unscaledDeltaTime);
             if (Input.GetKeyDown(KeyCode.Escape)) Back();
         }
 

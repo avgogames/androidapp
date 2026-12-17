@@ -21,6 +21,8 @@ Kotlin/Jetpack Compose app in [`../code-sprout`](../code-sprout) is unchanged an
 | 8 | **Counting Garden** (new) | Variables | Set n, Change n by, Repeat n times |
 | 9 | **Garden Helpers** (new) | Events | "When I step on a thirsty sprout" handler |
 
+Sound effects and a calm background tune are synthesized in code, with separate on/off buttons.
+
 Every puzzle has a reference solution, and the tests prove each one solves its puzzle in exactly
 the par number of blocks. Stars: 3 at par, 2 when a little over, 1 for any working program.
 
@@ -51,6 +53,6 @@ The game builds its whole interface from code (UI Toolkit), so there are no scen
 set up. More detail:
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the code fits together, and the file layout
-- [docs/BUILD_AND_DEPLOY.md](docs/BUILD_AND_DEPLOY.md): building locally and in CI, signing, Google Play
+- [docs/BUILD_AND_DEPLOY.md](docs/BUILD_AND_DEPLOY.md): building locally and in CI, [installing on your phone](docs/BUILD_AND_DEPLOY.md#4-install-on-your-phone), signing, Google Play
 
 Fonts: Nunito, under the SIL Open Font License ([licenses/Nunito-OFL.txt](licenses/Nunito-OFL.txt)).

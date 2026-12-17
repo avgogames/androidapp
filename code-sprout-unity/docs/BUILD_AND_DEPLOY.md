@@ -16,7 +16,7 @@ dotnet test CoreTests
 ```
 
 This compiles `Assets/CodeSprout/Core` and `Assets/CodeSprout/Tests` with plain .NET and runs
-the 50 tests: every puzzle solvable at par, interpreter edge cases, editor, saves, playback.
+the 55 tests: every puzzle solvable at par, interpreter edge cases, editor, saves, playback, sounds.
 
 ## 2. Run in the editor
 
@@ -41,13 +41,59 @@ the 50 tests: every puzzle solvable at par, interpreter edge cases, editor, save
 
 `BuildScript` creates the empty `Main.unity` scene if needed and applies the player settings:
 product *CodeSprout*, id `com.avgogames.codesprout`, portrait, Android 8.0+ (API 26), IL2CPP,
-ARM64. Install with `adb install -r Build/CodeSprout.apk`.
+ARM64. To put it on a phone, see [Install on your phone](#4-install-on-your-phone).
 
 Note: the Kotlin app in `code-sprout/` uses the same application id. Only one of them can be on a
 device at a time, and only one can be the Play Store listing. Change the id in
 `BuildScript.ApplyPlayerSettings` if you want both installed side by side.
 
-## 4. Continuous integration
+## 4. Install on your phone
+
+The quickest way needs no tools on your computer: let CI build the APK, then copy it to the phone.
+
+### Option A: download the APK from GitHub (no cable)
+
+1. On GitHub, open **Actions ▸ CodeSprout Unity** and pick the latest green run on `main`.
+   To make a fresh one, press **Run workflow** (branch `main`).
+2. Scroll to **Artifacts** and download **codesprout-unity-android**. GitHub gives you a `.zip`.
+3. Unzip it. Inside is `CodeSprout.apk` (around 20 MB).
+4. Get the APK onto the phone in any way you like: email it to yourself, put it in Google Drive,
+   or open the GitHub run in the phone's browser and download it there (the phone can unzip it in
+   the Files app).
+5. On the phone, tap the APK in **Files ▸ Downloads**. Android asks to allow installs from that
+   app (Files, Chrome or Drive): tap **Settings**, turn on **Allow from this source**, go back and
+   tap **Install**.
+6. Open **CodeSprout** from the app drawer. Sound and music are on by default. Use the two
+   buttons at the top of the home screen to turn them off.
+
+You only allow "install unknown apps" once per source app. You can turn it off again afterwards
+in *Settings ▸ Apps ▸ Special app access ▸ Install unknown apps*.
+
+### Option B: install over USB with adb
+
+1. On the phone: *Settings ▸ About phone*, tap **Build number** 7 times to enable Developer
+   options, then *Settings ▸ System ▸ Developer options ▸ USB debugging* on.
+2. Install [Android platform-tools](https://developer.android.com/tools/releases/platform-tools)
+   on your computer (Unity's Android module also includes `adb`, under
+   `<Unity>/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools`).
+3. Connect the phone, accept the "Allow USB debugging?" prompt, and check it is listed:
+   `adb devices`.
+4. Install (replacing any older copy): `adb install -r CodeSprout.apk`.
+
+From Unity you can also use *File ▸ Build Profiles ▸ Android ▸ Build And Run* with the phone
+connected. It builds and installs in one step.
+
+### Requirements and common problems
+
+| Problem | Fix |
+|---------|-----|
+| "App not installed" | The phone must run Android 8.0 or newer on a 64-bit (ARM64) processor, which covers almost every phone from 2017 on |
+| "App not installed as package conflicts with an existing package" | Another CodeSprout with a different signature is installed, usually the Kotlin version (same id, `com.avgogames.codesprout`) or a build signed with another key. Uninstall it first. This also clears its saved stars |
+| Installing a new build over an old one keeps failing | Builds from CI are signed with the release key when the keystore secrets exist, and with a debug key otherwise. Keep to one kind, or uninstall between them |
+| Play Protect warns about an unknown app | Expected for an app that isn't from the Play Store. Choose **More details ▸ Install anyway** |
+| No sound | Check the phone isn't on silent or vibrate, and that the speaker button on the home screen isn't crossed out |
+
+## 5. Continuous integration
 
 `.github/workflows/codesprout-unity.yml` runs on pull requests and pushes that touch
 `code-sprout-unity/`:
@@ -76,7 +122,7 @@ Add these repository secrets (*Settings ▸ Secrets and variables ▸ Actions*):
 Follow game.ci's [activation guide](https://game.ci/docs/github/activation) if the file is missing.
 A Pro/Plus licence uses `UNITY_SERIAL` instead.
 
-## 5. Signing and releases
+## 6. Signing and releases
 
 The Unity build reuses the Kotlin app's signing secrets:
 
@@ -99,7 +145,7 @@ Locally, pass `-androidExportType androidAppBundle -androidKeystoreName codespro
 -androidKeystorePass … -androidKeyaliasName codesprout -androidKeyaliasPass …` and optionally
 `-versionName 1.0.0 -versionCode 7` to the command above.
 
-## 6. Google Play
+## 7. Google Play
 
 1. Create the app in Play Console (or reuse the CodeSprout listing if this build replaces the
    Kotlin one; the id is the same, so give it a higher version code).

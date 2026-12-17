@@ -1,6 +1,7 @@
 using CodeSprout.Core.Levels;
 using CodeSprout.Core.Progress;
 using CodeSprout.Game.Art;
+using CodeSprout.Game.Audio;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -33,6 +34,8 @@ namespace CodeSprout.Game.UI
             header.Add(Ui.Text("Code", 30, Weight.Black, Palette.Ink));
             header.Add(Ui.Text("Sprout", 30, Weight.Black, Palette.Leaf));
             header.Add(Ui.Flex());
+            header.Add(Toggle(() => Sounds.MusicEnabled, Sounds.ToggleMusic, Icons.MusicOn, Icons.MusicOff));
+            header.Add(Toggle(() => Sounds.Enabled, Sounds.Toggle, Icons.SoundOn, Icons.SoundOff));
             var pill = Ui.Row().Bg(Palette.Card).Radius(20).Pad(10, 6, 14, 6);
             pill.Add(Art.Icon(Icons.Star, 20, Palette.Gold));
             var total = Ui.Text($"{App.Progress.TotalStars}/{LevelCatalog.Levels.Count * 3}", 16, Weight.ExtraBold, Palette.Ink);
@@ -74,6 +77,29 @@ namespace CodeSprout.Game.UI
             reset.style.marginTop = 10;
             reset.OnTap(ConfirmReset);
             content.Add(reset);
+        }
+
+        /// <summary>A round on/off button (music or sound effects), remembered between launches.</summary>
+        private static Chunky Toggle(System.Func<bool> isOn, System.Action toggle,
+            System.Action<Pen, float, Color> onIcon, System.Action<Pen, float, Color> offIcon)
+        {
+            var icon = Art.Icon(isOn() ? onIcon : offIcon, 22, Palette.Ink);
+            void Show()
+            {
+                icon.SetDraw((pen, r) => (isOn() ? onIcon : offIcon)(pen, r.width, Palette.Ink));
+                icon.style.opacity = isOn() ? 1f : 0.5f;
+            }
+            var button = new Chunky(Palette.Card, Palette.Line, () =>
+            {
+                toggle();
+                Sounds.Play(Core.Sound.Sfx.Tap);
+                Show();
+            }, 20, 3) { Sound = null };
+            button.Face.Size(40, 40);
+            button.Content(icon);
+            button.style.marginRight = 8;
+            Show();
+            return button;
         }
 
         private Chunky WorldCard(World world)
