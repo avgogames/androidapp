@@ -4,6 +4,9 @@ using CodeSprout.Core.Editing;
 using CodeSprout.Core.Levels;
 using CodeSprout.Core.Model;
 using CodeSprout.Core.Play;
+using CodeSprout.Core.Engine;
+using CodeSprout.Core.Sound;
+using CodeSprout.Game.Audio;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Cursor = CodeSprout.Core.Editing.Cursor;
@@ -48,6 +51,9 @@ namespace CodeSprout.Game.UI
             session.Changed += Refresh;
             session.ProgramEdited += program => App.Progress.SaveProgram(level.Id, program);
             session.Succeeded += OnSuccess;
+            session.StepStarted += PlayStepSound;
+            // A bump already made its own sound; other unsolved endings get a gentle "uh-oh".
+            session.RunFinished += outcome => { if (!outcome.IsSuccess && outcome.Kind != OutcomeKind.Bumped) Sounds.Play(Sfx.Oops, 0.9f); };
             Build();
             Refresh();
         }
@@ -68,8 +74,50 @@ namespace CodeSprout.Game.UI
             return true;
         }
 
+        private void PlayStepSound(Step step)
+        {
+            switch (step.Kind)
+            {
+                case StepKind.Move:
+                    Sounds.PlayVaried(Sfx.Step, 0.9f);
+                    if (step.PickedSeed) Sounds.PlayVaried(Sfx.Seed, 0.9f, 0.03f);
+                    break;
+                case StepKind.TurnLeft:
+                    Sounds.Play(Sfx.Turn, 0.8f, 0.94f);
+                    break;
+                case StepKind.TurnRight:
+                    Sounds.Play(Sfx.Turn, 0.8f, 1.06f);
+                    break;
+                case StepKind.Water:
+                    Sounds.PlayVaried(Sfx.Water);
+                    break;
+                case StepKind.Event:
+                    Sounds.Play(Sfx.Event, 0.8f);
+                    break;
+                case StepKind.Bump:
+                    Sounds.Play(Sfx.Bump);
+                    break;
+                case StepKind.Check:
+                    // A check that finds a path rings a little higher than one that doesn't.
+                    Sounds.Play(Sfx.Check, 0.7f, step.PathFound ? 1.12f : 0.89f);
+                    break;
+                default:
+                    Sounds.Play(Sfx.Check, 0.6f);
+                    break;
+            }
+        }
+
+        /// <summary>Wraps an editing action with a sound that plays only if the program changed.</summary>
+        private void Edit(System.Action action, Sfx sfx, float volume = 0.9f)
+        {
+            var before = session.Editor.Program;
+            action();
+            if (!ReferenceEquals(before, session.Editor.Program)) Sounds.PlayVaried(sfx, volume, 0.04f);
+        }
+
         private void OnSuccess(int stars)
         {
+            Sounds.Play(Sfx.Win);
             App.Progress.RecordSuccess(level.Id, stars);
             App.Progress.SaveProgram(level.Id, session.Editor.Program);
             var next = session.NextLevel;
@@ -158,7 +206,7 @@ namespace CodeSprout.Game.UI
             header.Add(blockCounter);
             clearButton = Ui.Text(level.Starter != null ? Words.Restart : Words.Clear, 16, Weight.ExtraBold, Palette.InkSoft).Pad(12, 8);
             clearButton.pickingMode = PickingMode.Position;
-            clearButton.OnTap(() => session.Clear());
+            clearButton.OnTap(() => Edit(session.Clear, Sfx.Remove));
             header.Add(clearButton);
             panel.Add(header);
 
@@ -184,7 +232,7 @@ namespace CodeSprout.Game.UI
             {
                 var colors = Palette.ForBlock(type);
                 var blockType = type;
-                var chip = new Chunky(colors.Face, colors.Underside, () => session.Add(blockType), 16, 4);
+                var chip = new Chunky(colors.Face, colors.Underside, () => Edit(() => session.Add(blockType), Sfx.Snap), 16, 4) { Sound = null };
                 chip.Face.Pad(12, 8);
                 chip.Face.style.minWidth = 64;
                 chip.Content(Art.Glyph(type, 26, Color.white), Ui.Text(Words.Short(type), 11, Weight.Bold, Color.white));
@@ -195,7 +243,11 @@ namespace CodeSprout.Game.UI
             }
             bottom.Add(paletteScroll);
 
-            primary = new Chunky(Palette.Leaf, Palette.LeafDark, () => session.Primary(), 34, 6);
+            primary = new Chunky(Palette.Leaf, Palette.LeafDark, () =>
+            {
+                Sounds.Play(session.Phase == Phase.Editing ? Sfx.Go : Sfx.Halt, 0.9f);
+                session.Primary();
+            }, 34, 6) { Sound = null };
             primary.Face.Size(68, 68);
             primaryIcon = Art.Icon(Icons.Play, 38, Color.white);
             primary.Content(primaryIcon);
@@ -412,19 +464,19 @@ namespace CodeSprout.Game.UI
                 case BlockType.SetCounter:
                 case BlockType.AddCounter:
                     text = Words.Number(block);
-                    tap = () => session.CycleNumber(block.Id);
+                    tap = () => Edit(() => session.CycleNumber(block.Id), Sfx.Tap);
                     break;
                 case BlockType.CallMagic:
                     if (level.Palette.Contains(BlockType.RepeatInput))
                     {
                         text = Words.Number(block);
-                        tap = () => session.CycleNumber(block.Id);
+                        tap = () => Edit(() => session.CycleNumber(block.Id), Sfx.Tap);
                     }
                     break;
                 case BlockType.IfPath:
                 case BlockType.RepeatWhile:
                     text = Words.LookName(block.Look);
-                    tap = () => session.CycleLook(block.Id);
+                    tap = () => Edit(() => session.CycleLook(block.Id), Sfx.Tap);
                     break;
                 case BlockType.RepeatUntilGoal:
                     return FlowerBadge();
@@ -461,7 +513,7 @@ namespace CodeSprout.Game.UI
             bubble.style.justifyContent = Justify.Center;
             bubble.Add(Art.Icon(Icons.Close, 16, Color.white));
             StopPropagation(bubble);
-            bubble.OnTap(() => session.Delete(id));
+            bubble.OnTap(() => Edit(() => session.Delete(id), Sfx.Remove));
             return bubble;
         }
 
@@ -495,10 +547,13 @@ namespace CodeSprout.Game.UI
     {
         public VisualElement Root { get; }
         private readonly List<VisualElement> stars = new List<VisualElement>();
+        private readonly int earned;
+        private int popped;
         private float elapsed;
 
         public ResultCard(int earned, int blockCount, int par, bool lastLevel, System.Action onNext, System.Action onReplay)
         {
+            this.earned = earned;
             Root = Widgets.Card(32, 24);
             Root.style.alignItems = Align.Center;
             Root.Add(Art.Robot(72));
@@ -541,6 +596,12 @@ namespace CodeSprout.Game.UI
             for (int i = 0; i < stars.Count; i++)
             {
                 float t = Mathf.Clamp01((elapsed - 0.18f * (i + 1)) / 0.5f);
+                if (t > 0 && i >= popped)
+                {
+                    popped = i + 1;
+                    // Earned stars chime up the scale; empty slots make no sound.
+                    if (i < earned) Sounds.Play(Sfx.Star, 0.8f, 1f + 0.12f * i);
+                }
                 float s = t <= 0 ? 0 : 1 + Mathf.Sin(t * Mathf.PI * 2.5f) * (1 - t) * 0.35f;
                 if (t >= 1) s = 1;
                 stars[i].style.scale = new Scale(new Vector3(s, s, 1));

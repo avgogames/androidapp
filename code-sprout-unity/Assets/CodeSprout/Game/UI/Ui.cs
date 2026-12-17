@@ -286,6 +286,58 @@ namespace CodeSprout.Game.UI
             pen.RoundRect(w * 0.2f, w * 0.42f, w * 0.6f, w * 0.44f, w * 0.1f, color);
         }
 
+        public static void SoundOn(Pen pen, float w, Color color)
+        {
+            Speaker(pen, w, color);
+            float sw = w * 0.08f;
+            pen.Begin();
+            pen.MoveTo(w * 0.62f, w * 0.38f);
+            pen.QuadTo(w * 0.7f, w * 0.5f, w * 0.62f, w * 0.62f);
+            pen.Stroke(color, sw);
+            pen.Begin();
+            pen.MoveTo(w * 0.72f, w * 0.28f);
+            pen.QuadTo(w * 0.86f, w * 0.5f, w * 0.72f, w * 0.72f);
+            pen.Stroke(color, sw);
+        }
+
+        public static void MusicOn(Pen pen, float w, Color color) => Note(pen, w, color);
+
+        public static void MusicOff(Pen pen, float w, Color color)
+        {
+            Note(pen, w, color);
+            pen.Line(w * 0.18f, w * 0.18f, w * 0.82f, w * 0.82f, color, w * 0.08f);
+        }
+
+        /// <summary>Two beamed eighth notes.</summary>
+        private static void Note(Pen pen, float w, Color color)
+        {
+            pen.Ellipse(w * 0.33f, w * 0.72f, w * 0.12f, w * 0.09f, color);
+            pen.Ellipse(w * 0.69f, w * 0.64f, w * 0.12f, w * 0.09f, color);
+            float sw = w * 0.07f;
+            pen.Line(w * 0.42f, w * 0.7f, w * 0.42f, w * 0.26f, color, sw);
+            pen.Line(w * 0.78f, w * 0.62f, w * 0.78f, w * 0.18f, color, sw);
+            pen.Line(w * 0.42f, w * 0.26f, w * 0.78f, w * 0.18f, color, w * 0.11f);
+        }
+
+        public static void SoundOff(Pen pen, float w, Color color)
+        {
+            Speaker(pen, w, color);
+            float sw = w * 0.08f;
+            pen.Line(w * 0.64f, w * 0.38f, w * 0.84f, w * 0.62f, color, sw);
+            pen.Line(w * 0.84f, w * 0.38f, w * 0.64f, w * 0.62f, color, sw);
+        }
+
+        private static void Speaker(Pen pen, float w, Color color)
+        {
+            pen.RoundRect(w * 0.14f, w * 0.38f, w * 0.16f, w * 0.24f, w * 0.03f, color);
+            pen.Begin();
+            pen.MoveTo(w * 0.26f, w * 0.38f);
+            pen.LineTo(w * 0.5f, w * 0.2f);
+            pen.LineTo(w * 0.5f, w * 0.8f);
+            pen.LineTo(w * 0.26f, w * 0.62f);
+            pen.Fill(color);
+        }
+
         public static void Close(Pen pen, float w, Color color)
         {
             float sw = w * 0.14f;
@@ -308,6 +360,9 @@ namespace CodeSprout.Game.UI
         private bool pressed;
         private Action onTap;
 
+        /// <summary>Played on every tap; null for buttons whose action makes its own sound.</summary>
+        public CodeSprout.Core.Sound.Sfx? Sound { get; set; } = CodeSprout.Core.Sound.Sfx.Tap;
+
         public Chunky(Color face, Color underside, Action onTap, float radius = 18, float depth = 5)
         {
             this.depth = depth;
@@ -329,7 +384,9 @@ namespace CodeSprout.Game.UI
             RegisterCallback<PointerCancelEvent>(_ => SetPressed(false));
             this.AddManipulator(new Clickable(() =>
             {
-                if (this.enabled) this.onTap?.Invoke();
+                if (!this.enabled) return;
+                if (Sound.HasValue) CodeSprout.Game.Audio.Sounds.Play(Sound.Value, 0.8f);
+                this.onTap?.Invoke();
             }));
         }
 

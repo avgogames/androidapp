@@ -59,6 +59,12 @@ namespace CodeSprout.Core.Play
         /// <summary>Fires once when a run succeeds.</summary>
         public event Action<int> Succeeded;
 
+        /// <summary>Raised as each step of a run begins playing (for sound and effects).</summary>
+        public event Action<Step> StepStarted;
+
+        /// <summary>Raised when a run ends, solved or not.</summary>
+        public event Action<Outcome> RunFinished;
+
         private float stepElapsed;
 
         public PuzzleSession(Level level, Program saved)
@@ -165,6 +171,7 @@ namespace CodeSprout.Core.Play
             PreviousRobot = Robot;
             CurrentStep = run.Steps[stepIndex];
             Robot = CurrentStep.State;
+            StepStarted?.Invoke(CurrentStep);
             Changed?.Invoke();
         }
 
@@ -179,6 +186,7 @@ namespace CodeSprout.Core.Play
                 EarnedStars = Level.StarsFor(BlockCount);
                 Succeeded?.Invoke(EarnedStars);
             }
+            RunFinished?.Invoke(Outcome);
             Changed?.Invoke();
         }
 

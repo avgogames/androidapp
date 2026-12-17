@@ -31,6 +31,7 @@ second. The Game layer only draws state and forwards taps.
 | Editing | `ProgramEditor.cs`, `EditorState.cs` | Slots (Main, Magic, On sprout, block bodies, else) and a cursor; insert, select, delete, cycle numbers and directions |
 | Play | `PuzzleSession.cs` | Editing → Running → Finished; turns the step trace into timed animation frames |
 | Progress | `ProgressStore.cs`, `ProgramCodec.cs` | Saves stars and each puzzle's program; unlock rules |
+| Sound | `Synth.cs`, `Music.cs` | Synthesizes every sound effect and the looping background tune as plain sample arrays |
 
 ### How a program runs
 
@@ -70,6 +71,27 @@ second. The Game layer only draws state and forwards taps.
   editor state or highlighted block changes. `ProgramEdited` saves the program; `Succeeded`
   records stars and shows the result card.
 
+## Sound and music
+
+There are no audio files. `Core/Sound/Synth.cs` builds each effect from a few simple voices
+(marimba, glockenspiel, soft noise), all in C major pentatonic so overlapping sounds agree, and
+keeps them short, quiet and click-free (tested). `Music.cs` renders an original 8-bar garden loop
+at 92 BPM. Notes that ring past the end wrap to the start, so it loops with no seam.
+
+`Game/Audio/Sounds.cs` turns the samples into AudioClips at start-up, renders the music on a worker
+thread, and plays effects through a small pool of AudioSources. Hooks:
+
+| When | Sound |
+|------|-------|
+| Any button | Tap (each `Chunky` has a `Sound`; buttons with their own sound set it to null) |
+| Block added / removed / Clear | Snap / Remove, only if the program really changed |
+| Play / Stop | Go / Halt |
+| Each step of a run (`PuzzleSession.StepStarted`) | Step, Turn, Water, Seed, Check (higher when a path is found), Event, Bump |
+| Run ends (`RunFinished`, `Succeeded`) | Oops, or the Win jingle then a rising chime per earned star |
+
+The music and sound effects have separate on/off buttons on the home screen, saved in
+PlayerPrefs. The music fades in over 2.5 s and runs at about a third of the effects' volume.
+
 ## Saves
 
 `Application.persistentDataPath/codesprout/` holds `stars.txt` (`level-id=stars`) and
@@ -87,11 +109,13 @@ code-sprout-unity/
 │   │   ├── Levels/              Level, LevelCatalog (all 49 puzzles)
 │   │   ├── Editing/             ProgramEditor, EditorState
 │   │   ├── Play/                PuzzleSession
+│   │   ├── Sound/               Synth (effects), Music (background loop)
 │   │   └── Progress/            ProgressStore, ProgramCodec
 │   ├── Game/                    Unity layer (CodeSprout.Game.asmdef)
 │   │   ├── GameApp.cs           Bootstrap, panel, navigation, overlays
 │   │   ├── Palette.cs           Colours
 │   │   ├── Art/                 Pen (Painter2D wrapper), SproutArt (robot, tiles, block glyphs)
+│   │   ├── Audio/               Sounds (clips, voices, on/off)
 │   │   └── UI/                  Ui helpers, Widgets, Words, BoardElement, Home/World/Puzzle screens
 │   ├── Editor/                  BuildScript (command-line and menu Android build)
 │   ├── Tests/                   NUnit tests, run by Unity's Test Runner and by CoreTests
